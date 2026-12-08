@@ -10,12 +10,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#experiencia', label: 'A Casa' },
-  { href: '#detalhes', label: 'Arquitetura' },
-  { href: '#cardapio', label: 'Cardápio' },
-  { href: '#artesanal', label: 'Artesanal' },
+  { href: '#experiencia', label: 'O Ateliê' },
+  { href: '#detalhes', label: 'Essenciais' },
+  { href: '#cardapio', label: 'Serviços' },
+  { href: '#artesanal', label: 'Método' },
   { href: '#avaliacoes', label: 'Avaliações' },
-  { href: '#unidades', label: 'Unidades' },
+  { href: '#unidades', label: 'Unidade' },
 ];
 
 export function Navbar({
@@ -50,7 +50,7 @@ export function Navbar({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out ${
           scrolled
-            ? 'bg-[#09090B]/88 backdrop-blur-md border-b border-white/[0.07]'
+            ? 'bg-white/85 backdrop-blur-xl border-b border-slate-900/[0.08] shadow-[0_4px_24px_rgba(15,23,42,0.05)]'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
@@ -73,13 +73,13 @@ export function Navbar({
                 width="16"
                 height="16"
                 transform="rotate(45 12 12)"
-                stroke="#C5A059"
-                strokeWidth="1.25"
+                stroke="#0284C7"
+                strokeWidth="1.4"
               />
-              <circle cx="12" cy="12" r="2.5" fill="#E2C285" />
+              <circle cx="12" cy="12" r="2.5" fill="#0EA5E9" />
             </svg>
-            <span className="font-serif text-xl sm:text-2xl font-medium tracking-[0.04em] text-[#F5F5F5]">
-              BRASA &amp; GRÃO
+            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-[0.04em] text-[#0F172A]">
+              ATELIER PAW
             </span>
           </a>
 
@@ -91,12 +91,12 @@ export function Navbar({
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-[#A3A3A3] hover:text-[#E2C285] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="group relative py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-[#475569] hover:text-[#0284C7] transition-colors duration-200 whitespace-nowrap shrink-0"
               >
                 <span>{item.label}</span>
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 right-0 bottom-0 h-[1px] bg-[#C5A059] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                  className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#0284C7] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
                 />
               </a>
             ))}
@@ -108,15 +108,15 @@ export function Navbar({
               type="button"
               onClick={onOpenCart}
               aria-label={`Abrir sacola de pedidos (${cartCount} itens)`}
-              className={`relative inline-flex items-center justify-center w-11 h-11 rounded-sm border bg-white/[0.03] text-[#F5F5F5] hover:border-[#C5A059]/60 hover:text-[#E2C285] transition-all duration-300 active:scale-95 cursor-pointer ${
+              className={`relative inline-flex items-center justify-center w-11 h-11 rounded-sm border bg-white/80 backdrop-blur-sm text-[#0F172A] hover:border-[#0284C7]/60 hover:text-[#0284C7] transition-all duration-300 active:scale-95 cursor-pointer ${
                 cartPulse
-                  ? 'scale-125 border-[#E2C285] text-[#E2C285] shadow-[0_0_24px_rgba(226,194,133,0.65)]'
-                  : 'border-white/10'
+                  ? 'scale-125 border-[#0284C7] text-[#0284C7] shadow-[0_0_24px_rgba(14,165,233,0.4)]'
+                  : 'border-slate-900/12'
               }`}
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#C5A059] text-[#09090B] text-[11px] font-bold tabular-nums inline-flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#0284C7] text-white text-[11px] font-bold tabular-nums inline-flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -128,7 +128,7 @@ export function Navbar({
                 size="sm"
                 onClick={onOpenReservation}
               >
-                Fazer Reserva
+                Agendar Horário
               </LuxuryButton>
             </div>
 
@@ -137,7 +137,7 @@ export function Navbar({
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-white/10 bg-white/[0.03] text-[#F5F5F5] hover:border-[#C5A059]/60 transition-all duration-200 active:scale-95 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-slate-900/12 bg-white/80 text-[#0F172A] hover:border-[#0284C7]/60 transition-all duration-200 active:scale-95 cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -150,16 +150,16 @@ export function Navbar({
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-[#09090B] flex flex-col justify-between p-6 lg:hidden animate-panel-in">
-          <div className="flex items-center justify-between pb-4 border-b border-white/[0.07]">
-            <span className="font-serif text-2xl font-medium tracking-[0.04em] text-[#F5F5F5]">
-              BRASA &amp; GRÃO
+        <div className="fixed inset-0 z-50 bg-[#F6F8FC] flex flex-col justify-between p-6 lg:hidden animate-panel-in">
+          <div className="flex items-center justify-between pb-4 border-b border-slate-900/[0.08]">
+            <span className="font-serif text-2xl font-semibold tracking-[0.04em] text-[#0F172A]">
+              ATELIER PAW
             </span>
             <button
               type="button"
               aria-label="Fechar menu"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-sm border border-white/10 bg-[#0F0F12] text-[#F5F5F5] active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-sm border border-slate-900/12 bg-white text-[#0F172A] active:scale-95 cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -174,9 +174,9 @@ export function Navbar({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="group flex items-baseline gap-4 py-2 font-serif text-3xl sm:text-4xl font-normal text-[#F5F5F5] hover:text-[#E2C285] transition-colors"
+                className="group flex items-baseline gap-4 py-2 font-serif text-3xl sm:text-4xl font-normal text-[#0F172A] hover:text-[#0284C7] transition-colors"
               >
-                <span className="font-mono text-xs text-[#C5A059] tracking-widest">
+                <span className="font-mono text-xs text-[#0284C7] tracking-widest">
                   0{idx + 1}
                 </span>
                 <span>{item.label}</span>
@@ -184,7 +184,7 @@ export function Navbar({
             ))}
           </nav>
 
-          <div className="pt-6 border-t border-white/[0.07] flex flex-col gap-3">
+          <div className="pt-6 border-t border-slate-900/[0.08] flex flex-col gap-3">
             <LuxuryButton
               variant="primary"
               size="lg"
@@ -194,9 +194,9 @@ export function Navbar({
                 onOpenReservation();
               }}
             >
-              Fazer Reserva
+              Agendar Horário
             </LuxuryButton>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#666666] text-center">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#64748B] text-center">
               Alameda Lorena, 1420 · Jardins, São Paulo
             </p>
           </div>

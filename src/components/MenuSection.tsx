@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { Plus, Utensils } from 'lucide-react';
+import { PawPrint, Plus } from 'lucide-react';
 import {
   formatBRL,
   MENU_CATEGORIES,
@@ -67,24 +67,24 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
   return (
     <section
       id="cardapio"
-      className="relative z-20 py-24 md:py-36 border-b border-white/[0.07] bg-[#09090B]"
+      className="relative z-20 py-24 md:py-36 border-b border-slate-900/[0.08] bg-[#F6F8FC]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
           <div className="max-w-2xl">
             <RevealOnScroll>
-              <SectionIndex label="03 — CARDÁPIO AUTORAL" />
+              <SectionIndex label="03 — SERVIÇOS & BOUTIQUE" />
             </RevealOnScroll>
             <TextMaskReveal
               as="h2"
               lines={[
                 <span key="m1">
-                  Seleção diária da{' '}
-                  <em className="italic font-normal text-[#E2C285]">brasa</em>
+                  Curadoria completa do{' '}
+                  <em className="italic font-normal text-[#0284C7]">spa</em>
                 </span>,
-                <span key="m2">à confeitaria fria.</span>,
+                <span key="m2">à nutrição natural.</span>,
               ]}
-              className="font-serif font-medium text-3xl sm:text-4xl lg:text-[3.2rem] text-[#F5F5F5] leading-[1.05] tracking-[-0.02em]"
+              className="font-serif font-medium text-3xl sm:text-4xl lg:text-[3.2rem] text-[#0F172A] leading-[1.05] tracking-[-0.02em]"
             />
           </div>
 
@@ -92,13 +92,13 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
             <div
               ref={tabListRef}
               role="tablist"
-              aria-label="Categorias do cardápio"
-              className="relative flex flex-wrap items-center gap-1.5 p-1.5 rounded-sm bg-[#0F0F12] border border-white/[0.08]"
+              aria-label="Categorias de serviços e produtos pet"
+              className="relative flex flex-wrap items-center gap-1.5 p-1.5 rounded-sm bg-white border border-slate-900/10 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
             >
               {pillStyle.ready && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-0 rounded-sm bg-[#C5A059] shadow-[0_0_24px_rgba(197,160,89,0.28)] pointer-events-none"
+                  className="absolute top-0 left-0 rounded-sm bg-[#0284C7] shadow-[0_4px_16px_rgba(2,132,199,0.28)] pointer-events-none"
                   style={{
                     width: `${pillStyle.width}px`,
                     height: `${pillStyle.height}px`,
@@ -124,8 +124,8 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
                     onClick={() => setActiveCategory(category)}
                     className={`relative z-10 px-4 py-2 min-h-[40px] text-[11px] font-medium uppercase tracking-[0.18em] rounded-sm transition-colors duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'text-[#09090B] font-semibold'
-                        : 'text-[#A3A3A3] hover:text-[#E2C285]'
+                        ? 'text-white font-semibold'
+                        : 'text-[#475569] hover:text-[#0284C7]'
                     }`}
                   >
                     {category}
@@ -150,7 +150,7 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
                 animationDelay: `${idx * 60}ms`,
               }}
             >
-              <Tilt3DCard className="h-full rounded-sm bg-[#0F0F12] border border-white/10 overflow-hidden hover:border-[#C5A059]/60 hover:shadow-[0_20px_48px_-14px_rgba(197,160,89,0.18)]">
+              <Tilt3DCard className="h-full rounded-sm bg-white border border-slate-900/10 overflow-hidden shadow-[0_12px_36px_rgba(15,23,42,0.04)] hover:border-[#0284C7]/55 hover:shadow-[0_20px_48px_-14px_rgba(2,132,199,0.16)]">
                 <article className="group h-full flex flex-col justify-between">
                   <div>
                     <button
@@ -160,7 +160,7 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
                       className="block w-full text-left cursor-pointer focus-visible:outline-none"
                     >
                       <div
-                        className="relative aspect-[4/3] w-full overflow-hidden bg-[#131316] border-b border-white/[0.07] transition-transform duration-500 group-hover:[transform:translate3d(0,0,18px)]"
+                        className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF3F9] border-b border-slate-900/[0.06] transition-transform duration-500 group-hover:[transform:translate3d(0,0,18px)]"
                         style={{ transformStyle: 'preserve-3d' }}
                       >
                         <ImageCurtainReveal
@@ -173,17 +173,17 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
                               alt={item.imageAlt ?? item.name}
                               referrerPolicy="no-referrer"
                               onError={() => handleImageError(item.id)}
-                              className="w-full h-full object-cover contrast-[1.05] brightness-[0.92] group-hover:scale-108 transition-transform duration-700 ease-out"
+                              className="w-full h-full object-cover contrast-[1.03] brightness-[1.02] group-hover:scale-108 transition-transform duration-700 ease-out"
                             />
                           ) : item.artVariant ? (
                             <CulinaryArtCard variant={item.artVariant} />
                           ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#A3A3A3]">
-                              <Utensils
-                                className="w-7 h-7 mb-2 text-[#C5A059]"
+                            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#475569]">
+                              <PawPrint
+                                className="w-7 h-7 mb-2 text-[#0284C7]"
                                 aria-hidden="true"
                               />
-                              <span className="font-serif text-lg text-[#F5F5F5]">
+                              <span className="font-serif text-lg text-[#0F172A]">
                                 {item.name}
                               </span>
                             </div>
@@ -191,7 +191,7 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
                         </ImageCurtainReveal>
 
                         {item.badge && (
-                          <span className="absolute top-3.5 left-3.5 z-20 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] bg-[#09090B]/90 backdrop-blur-xs border border-[#C5A059]/35 text-[#E2C285] rounded-sm">
+                          <span className="absolute top-3.5 left-3.5 z-20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-white/92 backdrop-blur-sm border border-[#0284C7]/25 text-[#0369A1] rounded-sm shadow-sm">
                             {item.badge}
                           </span>
                         )}
@@ -199,32 +199,32 @@ export function MenuSection({ onAddToCart, onSelectDish }: MenuSectionProps) {
 
                       <div className="px-6 pt-6">
                         <div className="flex items-end justify-between gap-1 mb-3">
-                          <h3 className="font-serif text-2xl font-medium text-[#F5F5F5] tracking-tight leading-snug transition-colors duration-200 group-hover:text-[#E2C285] shrink-0 max-w-[68%]">
+                          <h3 className="font-serif text-2xl font-medium text-[#0F172A] tracking-tight leading-snug transition-colors duration-200 group-hover:text-[#0284C7] shrink-0 max-w-[68%]">
                             {item.name}
                           </h3>
                           <span
                             aria-hidden="true"
-                            className="flex-1 border-b border-dotted border-white/20 mx-2 mb-1.5 min-w-[16px]"
+                            className="flex-1 border-b border-dotted border-slate-900/20 mx-2 mb-1.5 min-w-[16px]"
                           />
-                          <span className="font-serif text-xl font-medium text-[#E2C285] tabular-nums shrink-0">
+                          <span className="font-serif text-xl font-semibold text-[#0284C7] tabular-nums shrink-0">
                             {formatBRL(item.price)}
                           </span>
                         </div>
                       </div>
                     </button>
 
-                    <p className="px-6 pb-6 text-sm text-[#A3A3A3] leading-relaxed line-clamp-2">
+                    <p className="px-6 pb-6 text-sm text-[#475569] leading-relaxed line-clamp-2">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="px-6 pb-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3 relative z-30">
+                  <div className="px-6 pb-6 pt-4 border-t border-slate-900/[0.06] flex items-center justify-between gap-3 relative z-30">
                     <button
                       type="button"
                       onClick={() => onSelectDish(item)}
-                      className="text-[11px] uppercase tracking-[0.22em] text-[#666666] hover:text-[#E2C285] transition-colors cursor-pointer"
+                      className="text-[11px] uppercase tracking-[0.22em] text-[#64748B] hover:text-[#0284C7] transition-colors cursor-pointer font-medium"
                     >
-                      Adicionais +
+                      Detalhes +
                     </button>
 
                     <LuxuryButton

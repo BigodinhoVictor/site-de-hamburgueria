@@ -8,12 +8,12 @@ export interface HudChapter {
 
 const HUD_CHAPTERS: HudChapter[] = [
   { code: '00', label: 'Início', targetId: 'hero' },
-  { code: '01', label: 'A Casa', targetId: 'experiencia' },
-  { code: '02', label: 'Arquitetura', targetId: 'detalhes' },
-  { code: '03', label: 'Cardápio', targetId: 'cardapio' },
-  { code: '04', label: 'Artesanal', targetId: 'artesanal' },
+  { code: '01', label: 'O Ateliê', targetId: 'experiencia' },
+  { code: '02', label: 'Essenciais', targetId: 'detalhes' },
+  { code: '03', label: 'Serviços', targetId: 'cardapio' },
+  { code: '04', label: 'Método', targetId: 'artesanal' },
   { code: '05', label: 'Avaliações', targetId: 'avaliacoes' },
-  { code: '06', label: 'Unidades', targetId: 'unidades' },
+  { code: '06', label: 'Unidade', targetId: 'unidades' },
 ];
 
 export function ChapterHud() {
@@ -71,11 +71,11 @@ export function ChapterHud() {
       <div className="relative flex flex-col gap-3.5 py-2 pr-3">
         <div
           aria-hidden="true"
-          className="absolute right-[5px] top-3 bottom-3 w-[1px] bg-white/10"
+          className="absolute right-[5px] top-3 bottom-3 w-[1px] bg-slate-900/12"
         />
         <div
           aria-hidden="true"
-          className="absolute right-[5px] top-3 bottom-3 w-[1.5px] bg-[#C5A059] origin-top shadow-[0_0_10px_rgba(197,160,89,0.75)]"
+          className="absolute right-[5px] top-3 bottom-3 w-[1.5px] bg-[#0284C7] origin-top shadow-[0_0_10px_rgba(14,165,233,0.6)]"
           style={{
             transform: `scaleY(${progressRatio})`,
             transition: 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1)',
@@ -97,8 +97,8 @@ export function ChapterHud() {
               <span
                 className={`text-[10px] uppercase tracking-[0.22em] transition-all duration-300 ${
                   isActive
-                    ? 'opacity-100 translate-x-0 text-[#E2C285] font-medium'
-                    : 'opacity-0 translate-x-2 group-hover:opacity-90 group-hover:translate-x-0 text-[#A3A3A3]'
+                    ? 'opacity-100 translate-x-0 text-[#0284C7] font-semibold'
+                    : 'opacity-0 translate-x-2 group-hover:opacity-90 group-hover:translate-x-0 text-[#475569]'
                 }`}
               >
                 {chapter.label}
@@ -107,10 +107,10 @@ export function ChapterHud() {
               <span
                 className={`font-mono text-[10px] tracking-widest tabular-nums transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#E2C285] font-semibold'
+                    ? 'text-[#0284C7] font-semibold'
                     : isPassed
-                      ? 'text-[#C5A059]/75'
-                      : 'text-[#666666] group-hover:text-[#A3A3A3]'
+                      ? 'text-[#0284C7]/75'
+                      : 'text-[#94A3B8] group-hover:text-[#475569]'
                 }`}
               >
                 {chapter.code}
@@ -120,10 +120,10 @@ export function ChapterHud() {
                 aria-hidden="true"
                 className={`relative -mr-[14.5px] w-2.5 h-2.5 rounded-full border transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#C5A059] border-[#E2C285] scale-110 shadow-[0_0_12px_rgba(226,194,133,0.9)]'
+                    ? 'bg-[#0284C7] border-[#38BDF8] scale-110 shadow-[0_0_12px_rgba(14,165,233,0.8)]'
                     : isPassed
-                      ? 'bg-[#09090B] border-[#C5A059]/70 scale-90'
-                      : 'bg-[#09090B] border-white/25 scale-75 group-hover:border-[#C5A059]/60'
+                      ? 'bg-[#F6F8FC] border-[#0284C7]/70 scale-90'
+                      : 'bg-[#F6F8FC] border-slate-900/25 scale-75 group-hover:border-[#0284C7]/60'
                 }`}
               />
             </button>

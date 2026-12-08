@@ -220,7 +220,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F5F5F5] relative pb-16 md:pb-0">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0F172A] relative pb-16 md:pb-0">
       <style>{`
         @keyframes kenBurns {
           0% {
@@ -372,7 +372,7 @@ export default function App() {
 
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-[45] opacity-[0.03]"
+        className="fixed inset-0 pointer-events-none z-[45] opacity-[0.018]"
       >
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <filter id="obsidian-paper-grain">
@@ -391,14 +391,14 @@ export default function App() {
         </svg>
       </div>
 
-      {/* Textura arquitetônica oculta revelada pela lanterna dourada */}
+      {/* Textura geométrica sutil revelada pelo ponteiro */}
       <div
         ref={textureRevealRef}
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-[29]"
         style={{
           backgroundImage:
-            'radial-gradient(rgba(197, 160, 89, 0.28) 1px, transparent 1px)',
+            'radial-gradient(rgba(2, 132, 199, 0.24) 1px, transparent 1px)',
           backgroundSize: '26px 26px',
           WebkitMaskImage:
             'radial-gradient(320px circle at var(--x, 50%) var(--y, 42%), rgba(0,0,0,0.85), transparent 72%)',
@@ -407,14 +407,14 @@ export default function App() {
         }}
       />
 
-      {/* Lanterna / Tocha dinâmica em Ouro Champagne */}
+      {/* Halo luminoso futurista em Safira & Ciano */}
       <div
         ref={spotlightRef}
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-30"
         style={{
           background:
-            'radial-gradient(560px circle at var(--x, 50%) var(--y, 42%), rgba(197, 160, 89, 0.13), rgba(226, 194, 133, 0.04) 28%, transparent 52%)',
+            'radial-gradient(540px circle at var(--x, 50%) var(--y, 42%), rgba(14, 165, 233, 0.1), rgba(2, 132, 199, 0.03) 30%, transparent 56%)',
         }}
       />
 
@@ -442,10 +442,10 @@ export default function App() {
                     borderRadius: '9999px',
                     background:
                       trailIdx === 0
-                        ? 'radial-gradient(circle, #FFF6DC 0%, #E2C285 45%, #C5A059 100%)'
-                        : '#C5A059',
+                        ? 'radial-gradient(circle, #FFFFFF 0%, #38BDF8 48%, #0284C7 100%)'
+                        : '#0284C7',
                     boxShadow:
-                      '0 0 18px rgba(226, 194, 133, 0.95), 0 0 34px rgba(197, 160, 89, 0.68)',
+                      '0 0 18px rgba(56, 189, 248, 0.9), 0 0 32px rgba(2, 132, 199, 0.55)',
                     transform: p.active
                       ? `translate3d(${p.dx}px, ${p.dy}px, 0) scale(0.42)`
                       : 'translate3d(0, 0, 0) scale(1.2)',
@@ -533,12 +533,12 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 max-w-sm rounded-sm bg-[#0F0F12] border border-[#C5A059]/45 shadow-2xl px-4 py-3 flex items-center gap-3 animate-panel-in"
+          className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 max-w-sm rounded-sm bg-white/95 backdrop-blur-md border border-[#0284C7]/35 shadow-[0_20px_50px_rgba(15,23,42,0.14)] px-4 py-3 flex items-center gap-3 animate-panel-in"
         >
-          <span className="w-6 h-6 rounded-full bg-[#C5A059]/20 text-[#E2C285] inline-flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-full bg-[#0284C7]/12 text-[#0284C7] inline-flex items-center justify-center shrink-0">
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
-          <span className="text-xs sm:text-sm text-[#F5F5F5] leading-snug">
+          <span className="text-xs sm:text-sm text-[#0F172A] leading-snug">
             {toastMessage}
           </span>
           <button
@@ -547,7 +547,7 @@ export default function App() {
               setToastMessage(null);
               setCartOpen(true);
             }}
-            className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#E2C285] hover:underline whitespace-nowrap shrink-0 cursor-pointer ml-1"
+            className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#0284C7] hover:underline whitespace-nowrap shrink-0 cursor-pointer ml-1"
           >
             <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Ver Sacola</span>

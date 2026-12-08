@@ -71,7 +71,7 @@ export function CurtainPreloader({ onRevealStart }: CurtainPreloaderProps) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[100] bg-[#09090B] flex flex-col items-center justify-center px-6"
+      className="fixed inset-0 z-[100] bg-[#F6F8FC] flex flex-col items-center justify-center px-6"
       style={{
         transform: lifting
           ? 'translate3d(0, -100%, 0)'
@@ -104,9 +104,9 @@ export function CurtainPreloader({ onRevealStart }: CurtainPreloaderProps) {
             width="33.94"
             height="33.94"
             transform="rotate(45 28 4)"
-            stroke="#C5A059"
-            strokeWidth="1"
-            strokeOpacity="0.85"
+            stroke="#0284C7"
+            strokeWidth="1.2"
+            strokeOpacity="0.9"
           />
           <rect
             x="28"
@@ -114,39 +114,40 @@ export function CurtainPreloader({ onRevealStart }: CurtainPreloaderProps) {
             width="25.46"
             height="25.46"
             transform="rotate(45 28 10)"
-            stroke="#E2C285"
-            strokeWidth="0.75"
-            strokeOpacity="0.45"
+            stroke="#0EA5E9"
+            strokeWidth="0.9"
+            strokeOpacity="0.55"
           />
           <text
             x="28"
             y="32"
             textAnchor="middle"
-            fill="#E2C285"
+            fill="#0F172A"
             fontSize="12"
             fontFamily="Cormorant Garamond, Georgia, serif"
+            fontWeight="600"
             letterSpacing="2"
           >
-            B&amp;G
+            A&amp;P
           </text>
         </svg>
 
         <div className="text-center space-y-1.5">
-          <span className="block font-serif text-3xl sm:text-4xl font-medium tracking-[0.06em] text-[#F5F5F5]">
-            BRASA &amp; GRÃO
+          <span className="block font-serif text-3xl sm:text-4xl font-medium tracking-[0.06em] text-[#0F172A]">
+            ATELIER PAW
           </span>
-          <span className="block text-[10px] uppercase tracking-[0.32em] text-[#C5A059]">
-            Alta Gastronomia
+          <span className="block text-[10px] uppercase tracking-[0.32em] text-[#0284C7]">
+            Pet Boutique &amp; Spa
           </span>
         </div>
 
-        <div className="w-48 sm:w-56 h-[1.5px] bg-white/10 overflow-hidden">
+        <div className="w-48 sm:w-56 h-[1.5px] bg-slate-900/10 overflow-hidden">
           <div
-            className="h-full bg-[#C5A059] origin-left"
+            className="h-full bg-[#0284C7] origin-left"
             style={{
               transform: lineFilled ? 'scaleX(1)' : 'scaleX(0)',
               transition: 'transform 1.05s cubic-bezier(0.16, 1, 0.3, 1)',
-              boxShadow: '0 0 14px rgba(197, 160, 89, 0.6)',
+              boxShadow: '0 0 14px rgba(14, 165, 233, 0.55)',
             }}
           />
         </div>
@@ -215,12 +216,12 @@ export function ImageCurtainReveal({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(9,9,11,0.68)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_60%,rgba(15,23,42,0.16)_100%)]"
       />
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-[#0F0F12] pointer-events-none will-change-transform"
+        className="absolute inset-0 z-10 bg-[#E6EDF7] pointer-events-none will-change-transform"
         style={{
           transform: revealed
             ? 'translate3d(100%, 0, 0)'
@@ -510,15 +511,15 @@ export function Tilt3DCard({ children, className = '' }: Tilt3DCardProps) {
         }
         if (shineRef.current) {
           shineRef.current.style.opacity = '1';
-          shineRef.current.style.background = `radial-gradient(420px circle at ${shineX}% ${shineY}%, rgba(226, 194, 133, 0.16), rgba(197, 160, 89, 0.06) 40%, transparent 72%)`;
+          shineRef.current.style.background = `radial-gradient(420px circle at ${shineX}% ${shineY}%, rgba(14, 165, 233, 0.12), rgba(2, 132, 199, 0.04) 40%, transparent 72%)`;
         }
         if (holoRef.current) {
           holoRef.current.style.opacity = '1';
-          holoRef.current.style.background = `linear-gradient(${holoAngle}deg, transparent ${Math.max(0, holoPos - 26)}%, rgba(226, 194, 133, 0.14) ${holoPos}%, rgba(255, 245, 220, 0.1) ${holoPos + 6}%, transparent ${Math.min(100, holoPos + 28)}%)`;
+          holoRef.current.style.background = `linear-gradient(${holoAngle}deg, transparent ${Math.max(0, holoPos - 26)}%, rgba(56, 189, 248, 0.14) ${holoPos}%, rgba(255, 255, 255, 0.45) ${holoPos + 6}%, transparent ${Math.min(100, holoPos + 28)}%)`;
         }
         if (rimRef.current) {
           rimRef.current.style.opacity = '1';
-          rimRef.current.style.background = `radial-gradient(280px circle at ${shineX}% ${shineY}%, rgba(226, 194, 133, 0.95), rgba(197, 160, 89, 0.45) 45%, transparent 75%)`;
+          rimRef.current.style.background = `radial-gradient(280px circle at ${shineX}% ${shineY}%, rgba(14, 165, 233, 0.85), rgba(2, 132, 199, 0.35) 45%, transparent 75%)`;
         }
       });
     },
@@ -621,11 +622,11 @@ export function RimGlowCard({ children, className = '' }: RimGlowCardProps) {
     rafRef.current = requestAnimationFrame(() => {
       if (rimRef.current) {
         rimRef.current.style.opacity = '1';
-        rimRef.current.style.background = `radial-gradient(240px circle at ${xPct}% ${yPct}%, rgba(226, 194, 133, 0.95), rgba(197, 160, 89, 0.4) 48%, transparent 78%)`;
+        rimRef.current.style.background = `radial-gradient(240px circle at ${xPct}% ${yPct}%, rgba(14, 165, 233, 0.85), rgba(2, 132, 199, 0.32) 48%, transparent 78%)`;
       }
       if (shineRef.current) {
         shineRef.current.style.opacity = '1';
-        shineRef.current.style.background = `radial-gradient(320px circle at ${xPct}% ${yPct}%, rgba(197, 160, 89, 0.09), transparent 68%)`;
+        shineRef.current.style.background = `radial-gradient(320px circle at ${xPct}% ${yPct}%, rgba(14, 165, 233, 0.07), transparent 68%)`;
       }
     });
   }, []);
@@ -674,7 +675,7 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2px] bg-[#C5A059] origin-left z-[60] pointer-events-none shadow-[0_0_10px_rgba(197,160,89,0.65)]"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#0284C7] origin-left z-[60] pointer-events-none shadow-[0_0_10px_rgba(14,165,233,0.6)]"
       style={{
         transform: `scale3d(${progress}, 1, 1)`,
         transition: 'transform 80ms ease-out',
@@ -685,7 +686,7 @@ export function ScrollProgressBar() {
 
 export function SectionIndex({ label }: { label: string }) {
   return (
-    <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#C5A059] mb-4">
+    <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0284C7] mb-4">
       {label}
     </p>
   );
@@ -733,11 +734,11 @@ export function LuxuryButton({
 
   const variantClasses = {
     primary:
-      'bg-[#C5A059] text-[#09090B] font-semibold uppercase border border-transparent hover:bg-[#E2C285] hover:shadow-[0_0_30px_rgba(197,160,89,0.25)]',
+      'bg-[#0284C7] text-white font-semibold uppercase border border-transparent hover:bg-[#0369A1] hover:shadow-[0_10px_28px_rgba(2,132,199,0.28)]',
     glass:
-      'bg-white/[0.03] text-[#F5F5F5] font-medium uppercase border border-white/15 backdrop-blur-sm hover:border-[#C5A059]/70 hover:bg-white/[0.06]',
+      'bg-white/80 text-[#0F172A] font-medium uppercase border border-slate-900/15 backdrop-blur-md hover:border-[#0284C7]/70 hover:bg-white',
     subtle:
-      'bg-[#121215] text-[#E2C285] font-medium uppercase border border-white/10 hover:border-[#C5A059]/60 hover:text-[#F5F5F5]',
+      'bg-[#EEF3F9] text-[#0369A1] font-medium uppercase border border-slate-900/10 hover:border-[#0284C7]/60 hover:bg-[#E2ECF7] hover:text-[#0F172A]',
   }[variant];
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -819,7 +820,7 @@ export function LuxuryButton({
       ) : (
         <span
           aria-hidden="true"
-          className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#E2C285]/15 to-transparent pointer-events-none"
+          className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#38BDF8]/20 to-transparent pointer-events-none"
         />
       )}
 

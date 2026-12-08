@@ -1,13 +1,19 @@
+import petComboBoxImg from '../assets/images/pet_combo_box_1796748651945.jpg';
+import petExpBoutiqueImg from '../assets/images/pet_exp_boutique_1796748650551.jpg';
+import petExpGroomingImg from '../assets/images/pet_exp_grooming_1796748650596.jpg';
+import petHeroSpaImg from '../assets/images/pet_hero_spa_1796748649654.jpg';
+import petItemCollarImg from '../assets/images/pet_item_collar_1796748651512.jpg';
+
 export type MenuCategory =
   | 'Todos os Destaques'
-  | 'Burgers & Brasa'
-  | 'Pratos & Porções'
-  | 'Açaí & Sobremesas'
-  | 'Drinks & Bebidas';
+  | 'Banho & Spa'
+  | 'Boutique & Enxoval'
+  | 'Nutrição Natural'
+  | 'Saúde & Bem-Estar';
 
 export type MenuBadge =
   | 'Mais Pedido'
-  | 'Assinatura do Chef'
+  | 'Assinatura da Casa'
   | 'Edição Limitada';
 
 export interface MenuAddon {
@@ -26,285 +32,243 @@ export interface MenuItem {
   addons: MenuAddon[];
   image?: string;
   imageAlt?: string;
-  artVariant?: 'gelato' | 'negroni' | 'coldbrew';
+  artVariant?: 'elixir' | 'vet' | 'cama';
   badge?: MenuBadge;
 }
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Todos os Destaques',
-  'Burgers & Brasa',
-  'Pratos & Porções',
-  'Açaí & Sobremesas',
-  'Drinks & Bebidas',
+  'Banho & Spa',
+  'Boutique & Enxoval',
+  'Nutrição Natural',
+  'Saúde & Bem-Estar',
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
   {
-    id: 'brasa-dry-aged',
-    name: 'Brasa Dry-Aged 21 Dias',
-    category: 'Burgers & Brasa',
-    price: 54.9,
+    id: 'banho-ozonio',
+    name: 'Banho Terapêutico de Ozônio',
+    category: 'Banho & Spa',
+    price: 165.0,
     description:
-      'Blend de peito e acém maturado a seco por 21 dias, crosta de queijo gruyère tostado e aioli de jalapeño na brasa.',
+      'Imersão em água ozonizada morna com xampu botânico de aveia e calêndula, hidratação de seda e secagem silenciosa sem gaiolas.',
     ingredients: [
-      '180g de blend Dry-Aged 21 dias',
-      'Crosta crocante de queijo Gruyère',
-      'Aioli de jalapeño defumado',
-      'Pão brioche de fermentação natural selado na manteiga',
+      'Água purificada com ozônio calmante para pele sensível',
+      'Xampu vegano de aveia coloidal e camomila',
+      'Hidratação profunda com óleos vegetais prensados a frio',
+      'Secagem manual de baixo ruído e corte higiênico das patas',
     ],
     addons: [
-      { id: 'bacon-crocante', name: 'Bacon Crocante na Lenha', price: 6.0 },
-      { id: 'cheddar-cremoso', name: 'Cheddar Cremoso Inglês', price: 5.0 },
-      { id: 'disco-extra', name: 'Disco Extra Dry-Aged 140g', price: 18.0 },
+      { id: 'escovacao-dental', name: 'Escovação Dental Enzimática', price: 32.0 },
+      { id: 'tosa-higienica', name: 'Acabamento Higiênico Completo', price: 45.0 },
+      { id: 'leva-traz', name: 'Leva & Traz Climatizado (Ida e Volta)', price: 38.0 },
     ],
-    image: '/src/assets/images/brasa_menu_smash_1796676574060.jpg',
+    image: petExpGroomingImg,
     imageAlt:
-      'Hambúrguer artesanal duplo com queijo gruyère crocante em pedra escura',
-    badge: 'Assinatura do Chef',
+      'Profissional escovando cuidadosamente um cão Maltês branco com pente de latão em spa silencioso',
+    badge: 'Assinatura da Casa',
   },
   {
-    id: 'smoked-brioche-bacon',
-    name: 'Duplo Wagyu & Bacon Defumado',
-    category: 'Burgers & Brasa',
-    price: 62.0,
+    id: 'tosa-tesoura',
+    name: 'Tosa na Tesoura & Visagismo',
+    category: 'Banho & Spa',
+    price: 220.0,
     description:
-      'Dois discos prensados na chapa de ferro, bacon artesanal em lenha de macieira, cebola caramelizada e cheddar inglês.',
+      'Corte autoral executado 100% na tesoura japonesa respeitando a anatomia da raça, o caimento dos fios e o conforto postural.',
     ingredients: [
-      '2x 110g de Wagyu prensado na chapa',
-      'Bacon curado e defumado em lenha de macieira',
-      'Cebola roxa caramelizada no vinho tinto',
-      'Queijo cheddar inglês maturado',
+      'Banho preparatório com desembaraçador de proteínas da seda',
+      'Modelagem artesanal fio a fio sem uso de máquina',
+      'Acabamento suave ao redor dos olhos e focinho',
+      'Perfumação sutil com hidrolato natural sem álcool',
     ],
     addons: [
-      { id: 'bacon-crocante', name: 'Bacon Crocante Extra', price: 6.0 },
-      { id: 'cheddar-cremoso', name: 'Cheddar Cremoso Extra', price: 5.0 },
-      { id: 'fritas-alecrim', name: 'Porção Individual de Fritas & Alecrim', price: 14.0 },
+      { id: 'mascara-queratina', name: 'Máscara de Queratina Botânica', price: 48.0 },
+      { id: 'unhas-patas', name: 'Corte & Lixamento de Unhas + Hidratação de Coxins', price: 28.0 },
+      { id: 'ofuro-pet', name: 'Sessão Extra de Ofurô Relaxante (20 min)', price: 65.0 },
     ],
-    image: '/src/assets/images/brasa_menu_combo_1796676574103.jpg',
+    image: petHeroSpaImg,
     imageAlt:
-      'Hambúrguer gourmet com cheddar derretido e bacon crocante em prato escuro',
+      'Poodle miniatura apricot recém-tosado na tesoura em estúdio escuro de iluminação quente',
     badge: 'Mais Pedido',
   },
   {
-    id: 'bife-ancho-tutano',
-    name: 'Ancho na Parrilla & Tutano',
-    category: 'Pratos & Porções',
-    price: 118.0,
+    id: 'coleira-couro-italiano',
+    name: 'Coleira & Guia Couro Italiano',
+    category: 'Boutique & Enxoval',
+    price: 289.0,
     description:
-      '320g de Bife de Ancho Angus selado no carvão de acácia, acompanhado de tutano assado, chimichurri fresco e fritas rústicas.',
+      'Conjunto confeccionado à mão em couro bovino legítimo café com ferragens em latão maciço escovado e costura encerada de alta tração.',
     ingredients: [
-      '320g de Bife de Ancho Angus certificado',
-      'Osso com tutano assado na brasa e flor de sal',
-      'Fritas rústicas com alecrim fresco',
-      'Chimichurri artesanal de ervas e alho assado',
+      'Couro legítimo macio tratado com ceras vegetais',
+      'Fivela e mosquetão em latão maciço antioxidante',
+      'Guia trançada manualmente para pegada ergonômica',
+      'Argola extra para pingente de identificação',
     ],
     addons: [
-      { id: 'tutano-extra', name: 'Tutano Assado Adicional', price: 16.0 },
-      { id: 'fritas-trufadas', name: 'Upgrade Fritas com Óleo de Trufas', price: 12.0 },
-      { id: 'pao-fermentacao', name: 'Pão Sourdough Tostado na Brasa', price: 9.0 },
+      { id: 'gravacao-medalha', name: 'Medalha em Latão com Gravação do Nome', price: 35.0 },
+      { id: 'porta-saquinhos', name: 'Porta-Saquinhos em Couro Combinando', price: 58.0 },
+      { id: 'caixa-presente', name: 'Embalagem Presente Atelier com Cartão', price: 22.0 },
     ],
-    image: '/src/assets/images/brasa_menu_parrilla_1796676574676.jpg',
+    image: petItemCollarImg,
     imageAlt:
-      'Bife de Ancho fatiado ao ponto com tutano assado e batatas rústicas',
-    badge: 'Assinatura do Chef',
+      'Coleira e guia trançada de couro legítimo café com fivelas em latão escovado sobre pedra escura',
+    badge: 'Assinatura da Casa',
   },
   {
-    id: 'entrecote-alecrim',
-    name: 'Entrecôte Defumado no Alecrim',
-    category: 'Pratos & Porções',
-    price: 96.0,
+    id: 'bowl-salmao-funcional',
+    name: 'Bowl Salmão, Mirtilo & Abóbora',
+    category: 'Nutrição Natural',
+    price: 49.9,
     description:
-      'Corte alto finalizado diretamente sobre brasas vivas com manteiga de ervas, flor de sal marinho e legumes tostados.',
+      'Refeição natural cozida a vapor sob formulação veterinária: lascas de salmão selvagem, abóbora cabotiá, mirtilos antioxidantes e ervas.',
     ingredients: [
-      '300g de Entrecôte maturado em brasa viva',
-      'Manteiga noisette de alecrim e tomilho',
-      'Flor de sal de Mossoró',
-      'Acompanha redução de demi-glace da casa',
+      '180g de salmão rico em Ômega-3 natural',
+      'Cubos de abóbora cabotiá cozidos lentamente no vapor',
+      'Mirtilos frescos e salsa para saúde renal e pelagem',
+      'Zero conservantes, corantes ou subprodutos industriais',
     ],
     addons: [
-      { id: 'legumes-brasa', name: 'Legumes Tostados na Parrilla', price: 14.0 },
-      { id: 'farofa-manteiga', name: 'Farofa Crocante de Castanhas', price: 10.0 },
-      { id: 'bacon-crocante', name: 'Crisps de Bacon Artesanal', price: 6.0 },
+      { id: 'caldo-ossos', name: 'Caldo Funcional de Ossos (250ml)', price: 19.0 },
+      { id: 'biscoitos-salmao', name: 'Pacote Biscoitos de Salmão Assados (150g)', price: 28.0 },
+      { id: 'oleo-salmao', name: 'Dose Extra de Óleo de Salmão Prensado', price: 14.0 },
     ],
-    image: '/src/assets/images/brasa_exp_parrilla_1796676573997.jpg',
+    image: petExpBoutiqueImg,
     imageAlt:
-      'Chef finalizando corte bovino na parrilla com alecrim sobre brasas vivas',
-  },
-  {
-    id: 'acai-origem-favo',
-    name: 'Açaí de Origem & Favo Silvestre',
-    category: 'Açaí & Sobremesas',
-    price: 38.9,
-    description:
-      'Polpa pura batida na hora com zero xarope, servida em cerâmica fria com avelãs tostadas, nibs de cacau e favo de mel.',
-    ingredients: [
-      '300ml de açaí amazônico 100% puro (zero xarope)',
-      'Avelãs tostadas e nibs de cacau orgânico',
-      'Amoras frescas selecionadas',
-      'Favo de mel silvestre artesanal',
-    ],
-    addons: [
-      { id: 'ninho-nutella', name: 'Leite Ninho & Creme de Avelã', price: 7.0 },
-      { id: 'granola-castanhas', name: 'Granola Artesanal de Castanhas', price: 5.0 },
-      { id: 'favo-extra', name: 'Porção Extra de Favo de Mel', price: 8.0 },
-    ],
-    image: '/src/assets/images/brasa_exp_acai_1796676574064.jpg',
-    imageAlt:
-      'Tigela artesanal de açaí orgânico com avelãs, amoras e favo de mel',
+      'Tigela de cerâmica preta com salmão fresco cozido, mirtilos orgânicos e abóbora para cães',
     badge: 'Mais Pedido',
   },
   {
-    id: 'gelato-pistache-sal',
-    name: 'Gelato de Pistache & Flor de Sal',
-    category: 'Açaí & Sobremesas',
-    price: 34.0,
+    id: 'elixir-botanico-seda',
+    name: 'Elixir Botânico Lavanda & Seda',
+    category: 'Boutique & Enxoval',
+    price: 138.0,
     description:
-      'Produção diária em pequena batelada com pistache italiano torrado em forno brando, azeite extra virgem e crumble de cacau.',
+      'Bruma finalizadora sem álcool em vidro âmbar com lavanda francesa, extrato de calêndula e pró-vitamina B5 para brilho imediato.',
     ingredients: [
-      'Duas bolas de gelato artesanal de pistache Bronte',
-      'Crumble crocante de cacau 70%',
-      'Fio de azeite extra virgem frutado',
-      'Pequenos cristais de flor de sal',
+      'Frasco em vidro âmbar 150ml com válvula névoa fina',
+      'Fórmula 100% vegana testada dermatologicamente',
+      'Neutralizador natural de odores sem parabenos',
+      'Seguro para cães e gatos de pelagem sensível',
     ],
     addons: [
-      { id: 'ninho-nutella', name: 'Leite Ninho & Creme de Avelã', price: 7.0 },
-      { id: 'calda-chocolate', name: 'Ganache Quente de Chocolate 70%', price: 6.0 },
-      { id: 'bola-extra', name: 'Bola Adicional de Baunilha Bourbon', price: 11.0 },
+      { id: 'escova-faia', name: 'Escova de Madeira Faia & Pinos de Latão', price: 94.0 },
+      { id: 'refil-botanico', name: 'Refil Econômico 200ml', price: 82.0 },
     ],
-    artVariant: 'gelato',
+    artVariant: 'elixir',
     badge: 'Edição Limitada',
   },
   {
-    id: 'negroni-carvalho',
-    name: 'Negroni Defumado em Carvalho',
-    category: 'Drinks & Bebidas',
-    price: 44.0,
+    id: 'checkup-preventivo-vet',
+    name: 'Check-up Preventivo & Vacinas',
+    category: 'Saúde & Bem-Estar',
+    price: 260.0,
     description:
-      'Gin botânico, vermute tinto envelhecido e bitter italiano finalizados com fumaça de barril de carvalho e laranja chamuscada.',
+      'Consulta clínica integrativa em consultório silencioso livre de odores hospitalares, com avaliação nutricional e protocolo vacinal importado.',
     ingredients: [
-      'Gin seco artesanal infusionado com zimbro',
-      'Vermute rosso de colheita selecionada',
-      'Bitter italiano em infusão de casca de laranja',
-      'Gelo cristalino esculpido e defumação em carvalho',
+      'Atendimento sem pressa (50 min) com médica-veterinária',
+      'Avaliação cardiológica, dermatológica e odontológica',
+      'Revisão completa da carteira de vacinação e vermífugo',
+      'Plano alimentar personalizado entregue impresso e digital',
     ],
     addons: [
-      { id: 'dose-dupla', name: 'Versão Reserva Dupla (150ml)', price: 16.0 },
-      { id: 'defumacao-extra', name: 'Defumação na Mesa com Alecrim', price: 6.0 },
+      { id: 'painel-exames', name: 'Hemograma & Perfil Bioquímico Completo', price: 145.0 },
+      { id: 'microchip-iso', name: 'Microchipagem Padrão Internacional ISO', price: 110.0 },
     ],
-    artVariant: 'negroni',
-    badge: 'Assinatura do Chef',
-  },
-  {
-    id: 'cold-brew-cumaru',
-    name: 'Cold Brew Tônica & Cumaru',
-    category: 'Drinks & Bebidas',
-    price: 26.0,
-    description:
-      'Extração a frio de grãos especiais do Cerrado Mineiro por 18 horas, tônica seca artesanal, cumaru e casca de limão cravo.',
-    ingredients: [
-      'Cold brew 18h de grãos 100% Arábica Cerrado',
-      'Água tônica seca de quinino natural',
-      'Xarope artesanal de fava de cumaru',
-      'Zest fresco de limão cravo',
-    ],
-    addons: [
-      { id: 'espresso-shot', name: 'Shot Extra de Espresso Ristretto', price: 5.0 },
-      { id: 'jarra-500', name: 'Tamanho Compartilhado (500ml)', price: 14.0 },
-    ],
-    artVariant: 'coldbrew',
+    artVariant: 'vet',
   },
 ];
 
 export const COMBO_RITUAL: MenuItem = {
-  id: 'combo-ritual-completo',
-  name: 'Combo Ritual Completo para Dois',
-  category: 'Burgers & Brasa',
-  price: 119.9,
+  id: 'kit-spa-enxoval',
+  name: 'Kit Spa & Enxoval Atelier Completo',
+  category: 'Boutique & Enxoval',
+  price: 349.0,
   description:
-    '2 Burgers Autorais à escolha + 1 Porção de Fritas Rústicas com Alecrim e Parmesão + 2 Sobremesas Artesanais ou Drinks da Casa.',
+    '1 Sessão de Banho Terapêutico de Ozônio + Elixir Botânico Lavanda & Seda + Manta em Cashmere Touch + Biscoitos de Salmão + Medalha Gravada.',
   ingredients: [
-    '2 Burgers Autorais (Dry-Aged ou Duplo Wagyu)',
-    '1 Porção grande de Fritas Rústicas com Parmesão',
-    '2 Sobremesas (Açaí de Origem ou Gelato) ou 2 Drinks',
+    'Voucher completo de Banho Terapêutico de Ozônio',
+    'Elixir Botânico em vidro âmbar (150ml)',
+    'Manta hipoalergênica + Biscoitos artesanais + Medalha em latão',
   ],
   addons: [
-    { id: 'bacon-extra-combo', name: 'Bacon Crocante nos 2 Burgers', price: 10.0 },
-    { id: 'trufa-fritas', name: 'Finalização Trufada nas Fritas', price: 12.0 },
+    { id: 'upgrade-tosa-kit', name: 'Upgrade para Tosa na Tesoura', price: 55.0 },
+    { id: 'leva-traz-kit', name: 'Incluir Leva & Traz Climatizado', price: 38.0 },
   ],
-  image: '/src/assets/images/brasa_menu_combo_1796676574103.jpg',
+  image: petComboBoxImg,
   imageAlt:
-    'Mesa completa com dois burgers artesanais, fritas trufadas e dois drinks',
+    'Caixa presenteável Atelier Paw com manta macia, bruma botânica em vidro âmbar, petiscos de salmão e medalha em latão',
 };
 
 export const EXPERIENCE_PILLARS = [
   {
     index: '01.',
-    title: 'SALÃO & BALCÃO',
-    description: 'Ambiente intimista com iluminação baixa e cozinha aberta.',
+    title: 'SPA LIVRE DE GAIOLAS',
+    description:
+      'Salas individuais com acústica suave, iluminação amena e manejo sem contenções.',
   },
   {
     index: '02.',
-    title: 'INSUMOS DE ORIGEM',
+    title: 'BOTÂNICA & NUTRIÇÃO',
     description:
-      'Fornecedores locais, frutas selecionadas e cortes frescos diários.',
+      'Cosméticos veganos de grau dermatológico e refeições naturais formuladas por nutrólogos.',
   },
   {
     index: '03.',
-    title: 'DELIVERY TÉRMICO',
+    title: 'LEVA & TRAZ CLIMATIZADO',
     description:
-      'Embalagens especiais que preservam temperatura, crocância e textura.',
+      'Transporte exclusivo com caixas esterilizadas, ar-condicionado e aviso ao tutor.',
   },
 ];
 
 export const RITUAL_STEPS = [
   {
     numeral: '01',
-    title: 'Seleção Rigorosa',
+    title: 'Acolhimento Silencioso',
     description:
-      'Controle diário de frescor, maturação controlada e ponto de doçura natural em cada lote recebido na cozinha.',
+      'Recebemos cada cão ou gato em sala tranquila para avaliar pele, pelagem e humor antes de iniciar o ritual de cuidados.',
   },
   {
     numeral: '02',
-    title: 'Preparo na Hora',
+    title: 'Água Ozonizada & Botânica',
     description:
-      'Nada pré-pronto ou reaquecido. Cada corte, disco ou taça começa a ser finalizado no instante em que o pedido entra.',
+      'Imersão em água morna purificada com ozônio e ativos naturais de aveia e calêndula, livres de sulfatos e fragrâncias artificiais.',
   },
   {
     numeral: '03',
-    title: 'Acabamento Editorial',
+    title: 'Acabamento na Tesoura',
     description:
-      'Apresentação pensada para encantar os olhos antes mesmo do primeiro sabor, tanto na mesa quanto no delivery.',
+      'Secagem de baixa vibração seguida por modelagem manual fio a fio para preservar a saúde da pele e o caimento da pelagem.',
   },
 ];
 
 export const TESTIMONIALS = [
   {
     quote:
-      'A crosta do gruyère no Dry-Aged e o cheiro de brasa ao entrar no salão fazem do Brasa & Grão uma parada obrigatória em São Paulo. Pedi também o açaí com favo e chegou impecável.',
-    author: 'Camila Mendonça',
-    source: 'Avaliação verificada via Google',
+      'O Bento costumava voltar estressado de outros pet shops, mas no Atelier Paw ele entra abanando o rabo. A pelagem fica sedosa por semanas e o banho sem gaiolas muda tudo.',
+    author: 'Mariana Cavalcanti',
+    source: 'Tutora do Bento (Maltês) · Jardins',
   },
   {
     quote:
-      'Finalmente uma casa que trata o delivery com o mesmo respeito do salão. O Ancho chegou no ponto exato e as batatas ainda estavam crocantes depois de 30 minutos.',
-    author: 'Thiago Albuquerque',
-    source: 'Avaliação verificada via Google',
+      'A dieta natural de salmão melhorou visivelmente o brilho do pelo da Amora, e o conjunto de coleira e guia em couro italiano tem acabamento impecável.',
+    author: 'Rafael Nogueira',
+    source: 'Tutor da Amora (Golden Retriever) · Google',
   },
   {
     quote:
-      'O contraste entre o salão escuro intimista, os drinks defumados e a qualidade das sobremesas transforma um simples jantar em uma experiência memorável.',
-    author: 'Beatriz Ferraz',
-    source: 'Avaliação verificada via Google',
+      'A tosa na tesoura respeitou perfeitamente o caimento natural do Oliver e o atendimento veterinário sem odores de clínica deixou ele super calmo.',
+    author: 'Helena Vasques',
+    source: 'Tutora do Oliver (Poodle Toy) · Google',
   },
 ];
 
 export const MARQUEE_ITEMS = [
-  'INGREDIENTES FRESCOS',
-  'PRODUÇÃO DIÁRIA',
-  'FOGO & BRASA',
-  'RECEITAS AUTORAIS',
-  'DELIVERY PREMIUM',
-  'EXPERIÊNCIA ÚNICA',
+  'BANHO DE OZÔNIO',
+  '100% SEM GAIOLAS',
+  'TOSA NA TESOURA',
+  'NUTRIÇÃO NATURAL',
+  'BOUTIQUE EM COURO',
+  'CUIDADO INTEGRATIVO',
 ];
 
 export function formatBRL(value: number): string {

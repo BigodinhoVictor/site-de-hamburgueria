@@ -9,8 +9,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #09090B;
-    color: #F5F5F5;
+    background-color: #F6F8FC;
+    color: #0F172A;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -18,12 +18,12 @@
 
   body {
     overflow-x: clip;
-    background-color: #09090B;
-    color: #F5F5F5;
+    background-color: #F6F8FC;
+    color: #0F172A;
   }
 
   :focus-visible {
-    outline: 2px solid #C5A059;
+    outline: 2px solid #0284C7;
     outline-offset: 2px;
   }
 }

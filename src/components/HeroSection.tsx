@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Flame, MessageCircle } from 'lucide-react';
+import { ArrowDown, MessageCircle, PawPrint } from 'lucide-react';
+import petHeroSpaImg from '../assets/images/pet_hero_spa_1796748649654.jpg';
 import { MARQUEE_ITEMS } from '../data/menuData';
 import {
   AnimatedCounter,
@@ -14,33 +15,33 @@ interface HeroSectionProps {
 }
 
 const EMBER_PARTICLES = [
-  { left: '6%', size: 3.5, duration: 8.6, delay: 0.2, color: '#C5A059' },
-  { left: '12%', size: 2.5, duration: 10.4, delay: 1.8, color: '#E2C285' },
-  { left: '19%', size: 4.5, duration: 11.8, delay: 0.9, color: '#C5A059' },
-  { left: '25%', size: 3, duration: 9.2, delay: 3.4, color: '#E2C285' },
-  { left: '31%', size: 4, duration: 10.8, delay: 2.1, color: '#C5A059' },
-  { left: '38%', size: 2.5, duration: 8.2, delay: 4.5, color: '#E2C285' },
-  { left: '44%', size: 4.5, duration: 10.6, delay: 1.1, color: '#C5A059' },
-  { left: '50%', size: 3, duration: 9.1, delay: 5.0, color: '#E2C285' },
-  { left: '56%', size: 4, duration: 11.4, delay: 0.5, color: '#C5A059' },
-  { left: '62%', size: 3, duration: 8.8, delay: 2.9, color: '#E2C285' },
-  { left: '68%', size: 4, duration: 10.2, delay: 4.1, color: '#C5A059' },
-  { left: '74%', size: 2.5, duration: 9.5, delay: 1.5, color: '#E2C285' },
-  { left: '80%', size: 4.5, duration: 12.0, delay: 3.7, color: '#C5A059' },
-  { left: '85%', size: 3, duration: 8.5, delay: 0.7, color: '#E2C285' },
-  { left: '90%', size: 4, duration: 10.9, delay: 2.6, color: '#C5A059' },
-  { left: '95%', size: 3, duration: 9.8, delay: 4.8, color: '#E2C285' },
+  { left: '6%', size: 3.5, duration: 8.6, delay: 0.2, color: '#0284C7' },
+  { left: '12%', size: 2.5, duration: 10.4, delay: 1.8, color: '#38BDF8' },
+  { left: '19%', size: 4.5, duration: 11.8, delay: 0.9, color: '#0284C7' },
+  { left: '25%', size: 3, duration: 9.2, delay: 3.4, color: '#0EA5E9' },
+  { left: '31%', size: 4, duration: 10.8, delay: 2.1, color: '#0284C7' },
+  { left: '38%', size: 2.5, duration: 8.2, delay: 4.5, color: '#38BDF8' },
+  { left: '44%', size: 4.5, duration: 10.6, delay: 1.1, color: '#0284C7' },
+  { left: '50%', size: 3, duration: 9.1, delay: 5.0, color: '#0EA5E9' },
+  { left: '56%', size: 4, duration: 11.4, delay: 0.5, color: '#0284C7' },
+  { left: '62%', size: 3, duration: 8.8, delay: 2.9, color: '#38BDF8' },
+  { left: '68%', size: 4, duration: 10.2, delay: 4.1, color: '#0284C7' },
+  { left: '74%', size: 2.5, duration: 9.5, delay: 1.5, color: '#0EA5E9' },
+  { left: '80%', size: 4.5, duration: 12.0, delay: 3.7, color: '#0284C7' },
+  { left: '85%', size: 3, duration: 8.5, delay: 0.7, color: '#38BDF8' },
+  { left: '90%', size: 4, duration: 10.9, delay: 2.6, color: '#0284C7' },
+  { left: '95%', size: 3, duration: 9.8, delay: 4.8, color: '#0EA5E9' },
 ];
 
 const DEPTH_SPARKS = [
-  { left: '22%', top: '62%', size: 4, duration: 5.8, delay: 0.4, color: '#E2C285' },
-  { left: '37%', top: '70%', size: 5, duration: 6.4, delay: 1.9, color: '#C5A059' },
-  { left: '48%', top: '54%', size: 4.5, duration: 5.2, delay: 3.1, color: '#E2C285' },
-  { left: '58%', top: '66%', size: 5.5, duration: 6.8, delay: 0.9, color: '#C5A059' },
-  { left: '69%', top: '58%', size: 4, duration: 5.5, delay: 2.5, color: '#E2C285' },
-  { left: '78%', top: '68%', size: 5, duration: 6.2, delay: 4.0, color: '#C5A059' },
-  { left: '30%', top: '48%', size: 3.5, duration: 5.9, delay: 3.6, color: '#E2C285' },
-  { left: '63%', top: '44%', size: 4, duration: 6.5, delay: 1.2, color: '#C5A059' },
+  { left: '22%', top: '62%', size: 4, duration: 5.8, delay: 0.4, color: '#38BDF8' },
+  { left: '37%', top: '70%', size: 5, duration: 6.4, delay: 1.9, color: '#0284C7' },
+  { left: '48%', top: '54%', size: 4.5, duration: 5.2, delay: 3.1, color: '#0EA5E9' },
+  { left: '58%', top: '66%', size: 5.5, duration: 6.8, delay: 0.9, color: '#0284C7' },
+  { left: '69%', top: '58%', size: 4, duration: 5.5, delay: 2.5, color: '#38BDF8' },
+  { left: '78%', top: '68%', size: 5, duration: 6.2, delay: 4.0, color: '#0284C7' },
+  { left: '30%', top: '48%', size: 3.5, duration: 5.9, delay: 3.6, color: '#0EA5E9' },
+  { left: '63%', top: '44%', size: 4, duration: 6.5, delay: 1.2, color: '#0284C7' },
 ];
 
 export function HeroSection({
@@ -152,11 +153,11 @@ export function HeroSection({
   return (
     <>
       <section
-        aria-label="Apresentação Brasa e Grão"
+        aria-label="Apresentação Atelier Paw"
         onPointerMove={handlePointerMove}
         onTouchMove={handleTouchMove}
         onPointerLeave={handlePointerLeave}
-        className="sticky top-0 z-10 min-h-screen overflow-hidden bg-[#09090B] touch-pan-y"
+        className="sticky top-0 z-10 min-h-screen overflow-hidden bg-[#F6F8FC] touch-pan-y"
         style={{ perspective: '1200px' }}
       >
           <div
@@ -171,7 +172,7 @@ export function HeroSection({
                 perspective: '1200px',
               }}
             >
-              {/* CAMADA FUNDO (translateZ(-80px)): Foto + Brasas & Faíscas em direção à câmera */}
+              {/* CAMADA FUNDO (translateZ(-80px)): Retrato editorial pet em estúdio claro futurista */}
               <div
                 ref={bgLayerRef}
                 aria-hidden="true"
@@ -183,11 +184,11 @@ export function HeroSection({
               >
                 {!imageFailed ? (
                   <img
-                    src="/src/assets/images/brasa_menu_smash_1796676574060.jpg"
-                    alt="Hambúrguer artesanal preparado na brasa com queijo derretido em iluminação escura"
+                    src={petHeroSpaImg}
+                    alt="Poodle miniatura com pelagem tratada em estúdio luminoso"
                     referrerPolicy="no-referrer"
                     onError={() => setImageFailed(true)}
-                    className="w-full h-full object-cover object-center opacity-60 contrast-[1.06] brightness-[0.9]"
+                    className="w-full h-full object-cover object-[74%_28%] opacity-78 contrast-[1.03] brightness-[1.04]"
                     style={{
                       animation: 'kenBurns 14s ease-in-out infinite alternate',
                       willChange: 'transform',
@@ -195,15 +196,15 @@ export function HeroSection({
                   />
                 ) : (
                   <div
-                    className="w-full h-full bg-[radial-gradient(circle_at_70%_40%,rgba(197,160,89,0.2),#09090B_70%)]"
+                    className="w-full h-full bg-[radial-gradient(circle_at_70%_40%,rgba(14,165,233,0.16),#F6F8FC_70%)]"
                     style={{
                       animation: 'kenBurns 14s ease-in-out infinite alternate',
                     }}
                   />
                 )}
 
-                <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/90 via-[#09090B]/50 to-[#09090B]" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(9,9,11,0.94)_0%,rgba(9,9,11,0.42)_55%,rgba(9,9,11,0.88)_100%)]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#F6F8FC]/88 via-[#F6F8FC]/30 to-[#F6F8FC]/95" />
+                <div className="absolute inset-0 bg-[linear-gradient(96deg,#F6F8FC_0%,rgba(246,248,252,0.95)_44%,rgba(246,248,252,0.52)_68%,rgba(246,248,252,0.72)_100%)]" />
 
                 {EMBER_PARTICLES.map((ember, idx) => (
                   <span
@@ -214,7 +215,7 @@ export function HeroSection({
                       width: `${ember.size}px`,
                       height: `${ember.size}px`,
                       backgroundColor: ember.color,
-                      boxShadow: `0 0 14px ${ember.color}`,
+                      boxShadow: `0 0 12px ${ember.color}`,
                       animation: `floatUp ${ember.duration}s linear ${ember.delay}s infinite`,
                       willChange: 'transform, opacity',
                     }}
@@ -231,7 +232,7 @@ export function HeroSection({
                       width: `${spark.size}px`,
                       height: `${spark.size}px`,
                       backgroundColor: spark.color,
-                      boxShadow: `0 0 18px ${spark.color}, 0 0 30px rgba(197,160,89,0.55)`,
+                      boxShadow: `0 0 16px ${spark.color}, 0 0 28px rgba(2,132,199,0.35)`,
                       animation: `sparkTowardCamera ${spark.duration}s cubic-bezier(0.22, 1, 0.36, 1) ${spark.delay}s infinite`,
                       willChange: 'transform, opacity',
                     }}
@@ -239,7 +240,7 @@ export function HeroSection({
                 ))}
               </div>
 
-              {/* CAMADA MÉDIA (translateZ(0px)): Névoa animada + Linhas arquitetônicas douradas */}
+              {/* CAMADA MÉDIA (translateZ(0px)): Névoa prismática + Linhas arquitetônicas safira */}
               <div
                 ref={midLayerRef}
                 aria-hidden="true"
@@ -247,18 +248,18 @@ export function HeroSection({
                 style={{ transform: 'translate3d(0, 0, 0px)' }}
               >
                 <div
-                  className="absolute -inset-x-24 -bottom-16 h-[58%] opacity-60"
+                  className="absolute -inset-x-24 -bottom-16 h-[58%] opacity-75"
                   style={{
                     background:
-                      'radial-gradient(ellipse 65% 50% at 32% 75%, rgba(197, 160, 89, 0.12), transparent 70%), radial-gradient(ellipse 55% 45% at 75% 65%, rgba(28, 25, 23, 0.78), transparent 70%)',
+                      'radial-gradient(ellipse 65% 50% at 32% 75%, rgba(14, 165, 233, 0.14), transparent 70%), radial-gradient(ellipse 55% 45% at 75% 65%, rgba(226, 236, 247, 0.8), transparent 70%)',
                     animation: 'smokeDrift 14s ease-in-out infinite alternate',
                   }}
                 />
 
                 <div className="max-w-[1280px] h-full mx-auto px-4 sm:px-6 lg:px-8 relative">
-                  <span className="hidden md:block absolute top-24 left-6 w-14 h-14 border-t border-l border-[#C5A059]/30" />
-                  <span className="hidden md:block absolute top-24 right-6 w-14 h-14 border-t border-r border-[#C5A059]/30" />
-                  <span className="hidden md:block absolute bottom-28 right-6 w-20 h-[1px] bg-gradient-to-l from-[#C5A059]/50 to-transparent" />
+                  <span className="hidden md:block absolute top-24 left-6 w-14 h-14 border-t border-l border-[#0284C7]/35" />
+                  <span className="hidden md:block absolute top-24 right-6 w-14 h-14 border-t border-r border-[#0284C7]/35" />
+                  <span className="hidden md:block absolute bottom-28 right-6 w-20 h-[1.5px] bg-gradient-to-l from-[#0284C7]/55 to-transparent" />
                 </div>
               </div>
 
@@ -270,7 +271,7 @@ export function HeroSection({
               >
                 <div className="max-w-3xl">
                   <p
-                    className="inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#C5A059] mb-6 will-change-transform"
+                    className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0284C7] mb-6 will-change-transform"
                     style={{
                       opacity: revealed ? 1 : 0,
                       transform: revealed
@@ -282,7 +283,7 @@ export function HeroSection({
                     }}
                   >
                     <span aria-hidden="true">✦</span>
-                    <span>Eleito melhor experiência artesanal da região</span>
+                    <span>Eleito melhor spa e boutique pet da região</span>
                   </p>
 
                   <TextMaskReveal
@@ -290,21 +291,21 @@ export function HeroSection({
                     ready={revealed}
                     baseDelay={140}
                     lines={[
-                      <span key="l1">A arte silenciosa</span>,
+                      <span key="l1">O cuidado silencioso</span>,
                       <span key="l2">
-                        do{' '}
-                        <em className="italic font-normal text-[#E2C285]">
-                          fogo lento
+                        em cada{' '}
+                        <em className="italic font-normal text-[#0284C7]">
+                          carinho
                         </em>{' '}
-                        e do
+                        e
                       </span>,
-                      <span key="l3">sabor absoluto.</span>,
+                      <span key="l3">bem-estar absoluto.</span>,
                     ]}
-                    className="font-serif font-medium text-[#F5F5F5] text-[clamp(2.7rem,5.8vw,5.1rem)] leading-[1.03] tracking-[-0.02em] mb-7 drop-shadow-[0_14px_38px_rgba(0,0,0,0.72)]"
+                    className="font-serif font-medium text-[#0F172A] text-[clamp(2.7rem,5.8vw,5.1rem)] leading-[1.03] tracking-[-0.02em] mb-7"
                   />
 
                   <p
-                    className="text-base sm:text-lg text-[#A3A3A3] leading-relaxed max-w-[54ch] mb-10 will-change-transform"
+                    className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-[54ch] mb-10 will-change-transform"
                     style={{
                       opacity: revealed ? 1 : 0,
                       transform: revealed
@@ -315,9 +316,9 @@ export function HeroSection({
                       transitionDelay: '460ms',
                     }}
                   >
-                    Receitas autorais preparadas diariamente com insumos de
-                    origem, técnicas lentas de cocção e apresentação de alta
-                    costura — no nosso salão ou na sua mesa.
+                    Banho terapêutico de ozônio livre de gaiolas, tosa na
+                    tesoura, acessórios em couro legítimo e nutrição natural
+                    preparada diariamente — no ateliê ou na sua casa.
                   </p>
 
                   <div
@@ -338,7 +339,7 @@ export function HeroSection({
                       onClick={onExploreMenu}
                       icon={<ArrowDown className="w-4 h-4" aria-hidden="true" />}
                     >
-                      Explorar Cardápio
+                      Explorar Serviços &amp; Loja
                     </LuxuryButton>
 
                     <LuxuryButton
@@ -349,14 +350,14 @@ export function HeroSection({
                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       }
                     >
-                      Pedir pelo WhatsApp
+                      Atendimento WhatsApp
                     </LuxuryButton>
                   </div>
                 </div>
               </div>
 
               <div
-                className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 border-t border-white/[0.07] will-change-transform"
+                className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 border-t border-slate-900/10 will-change-transform"
                 style={{
                   opacity: revealed ? 1 : 0,
                   transform: revealed
@@ -367,12 +368,12 @@ export function HeroSection({
                   transitionDelay: '700ms',
                 }}
               >
-                <div className="flex flex-wrap items-center gap-x-8 gap-y-2.5 text-[11px] uppercase tracking-[0.22em] text-[#A3A3A3]">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-2.5 text-[11px] uppercase tracking-[0.22em] text-[#475569]">
                   <span className="inline-flex items-center gap-2">
-                    <span className="text-[#C5A059]" aria-hidden="true">
+                    <span className="text-[#0284C7]" aria-hidden="true">
                       ★
                     </span>
-                    <strong className="font-semibold text-[#E2C285] tabular-nums">
+                    <strong className="font-semibold text-[#0284C7] tabular-nums">
                       <AnimatedCounter
                         target={4.9}
                         decimals={1}
@@ -387,18 +388,18 @@ export function HeroSection({
                         suffix="+"
                         startWhen={revealed}
                       />{' '}
-                      avaliações)
+                      tutores atendidos)
                     </span>
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden sm:inline text-white/15"
+                    className="hidden sm:inline text-slate-900/20"
                   >
                     |
                   </span>
                   <span className="tabular-nums">
-                    Entrega Térmica em{' '}
-                    <strong className="font-semibold text-[#E2C285]">
+                    Leva &amp; Traz em{' '}
+                    <strong className="font-semibold text-[#0284C7]">
                       <AnimatedCounter
                         target={35}
                         suffix=" min"
@@ -408,19 +409,19 @@ export function HeroSection({
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden sm:inline text-white/15"
+                    className="hidden sm:inline text-slate-900/20"
                   >
                     |
                   </span>
-                  <span className="inline-flex items-center gap-2 text-[#F5F5F5]">
-                    <Flame
-                      className="w-3.5 h-3.5 text-[#C5A059]"
+                  <span className="inline-flex items-center gap-2 text-[#0F172A]">
+                    <PawPrint
+                      className="w-3.5 h-3.5 text-[#0284C7]"
                       aria-hidden="true"
                     />
                     <span>
                       <AnimatedCounter
                         target={100}
-                        suffix="% Artesanal"
+                        suffix="% Sem Gaiolas"
                         startWhen={revealed}
                       />
                     </span>
@@ -432,8 +433,8 @@ export function HeroSection({
         </section>
 
       <div
-        aria-label="Destaques da gastronomia Brasa e Grão"
-        className="relative z-20 w-full overflow-hidden border-y border-white/[0.07] bg-[#0F0F12] py-4 select-none shadow-[0_-28px_80px_rgba(0,0,0,0.95)]"
+        aria-label="Destaques do Atelier Paw Pet Boutique e Spa"
+        className="relative z-20 w-full overflow-hidden border-y border-slate-900/[0.08] bg-white py-4 select-none shadow-[0_-18px_50px_rgba(15,23,42,0.06)]"
       >
         <div
           style={{
@@ -446,12 +447,12 @@ export function HeroSection({
             <div key={dupIndex} className="flex items-center shrink-0">
               {MARQUEE_ITEMS.map((item) => (
                 <div key={`${dupIndex}-${item}`} className="flex items-center">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#F5F5F5]/85 px-7 whitespace-nowrap">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#334155] px-7 whitespace-nowrap">
                     {item}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="w-1 h-1 rounded-full bg-[#C5A059] shrink-0"
+                    className="w-1 h-1 rounded-full bg-[#0284C7] shrink-0"
                   />
                 </div>
               ))}
